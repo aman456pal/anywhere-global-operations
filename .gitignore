@@ -23,4 +23,4 @@ backend/target/
 Thumbs.db
 
 # Local database configuration
-/backend/src/main/resources/application.yml
+/backend/src/main/resources/application-local.yml
