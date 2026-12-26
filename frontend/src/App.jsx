@@ -94,10 +94,10 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false);
   const [query, setQuery] = useState('');
 
-  const [login, setLogin] = useState({
-    email: 'admin@anywhere.local',
-    password: 'ChangeMe123!'
-  });
+const [login, setLogin] = useState({
+  email: '',
+  password: ''
+});
 
   const load = async () => {
     setBusy(true);
@@ -241,7 +241,7 @@ function App() {
           </form>
 
           <div className="login-hint">
-            Local demo: admin@anywhere.local / ChangeMe123!
+            Sign in using your registered Supabase account.
           </div>
         </div>
       </div>
@@ -527,7 +527,10 @@ function App() {
                   </div>
 
                   {STATUSES.map(s => {
-                    let n = dashboard?.tasksByStatus?.[s] || 0;
+                    const statusData = dashboard?.tasksByStatus;
+                    let n = Array.isArray(statusData)
+                      ? (statusData.find(item => item.status === s)?.count || 0)
+                      : (statusData?.[s] || 0);
                     let total = tasks.length;
 
                     return (

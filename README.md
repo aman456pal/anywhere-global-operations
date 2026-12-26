@@ -2,7 +2,7 @@
 
 Full-stack starter application:
 - React + Vite frontend
-- Java 21 + Spring Boot 3
+- Java 25 + Spring Boot 3
 - Spring Security + JWT
 - MySQL 8
 - Docker Compose
@@ -10,7 +10,7 @@ Full-stack starter application:
 ## Run locally
 
 ### Prerequisites
-Java 21+, Maven 3.9+, Node.js 20+, Docker Desktop.
+Java 25+, Maven 3.9+, Node.js 20+, Docker Desktop.
 
 ### 1) Start MySQL
 From this folder:
