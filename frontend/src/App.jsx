@@ -1,5 +1,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+
 import {
   LayoutDashboard, ListTodo, Plane, Users, ChartNoAxesCombined,
   Plus, Search, LogOut, Menu, X, AlertTriangle, Clock3,
@@ -376,20 +378,28 @@ const [login, setLogin] = useState({
 
         <div className="nav-caption">WORKSPACE</div>
 
-        {nav.map(([key, label, Icon]) => (
-          <button
-            key={key}
-            className={'nav-item ' + (view === key ? 'active' : '')}
-            onClick={() => {
-              setView(key);
-              setMobileNav(false);
-              setQuery('');
-            }}
-          >
-            <Icon size={18} />
-            {label}
-          </button>
-        ))}
+   {nav.map(([key, label, Icon], index) => (
+  <motion.button
+    key={key}
+    className={'nav-item ' + (view === key ? 'active' : '')}
+    onClick={() => {
+      setView(key);
+      setMobileNav(false);
+      setQuery('');
+    }}
+    initial={{ opacity: 0, x: -15 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{
+      delay: index * 0.07,
+      duration: 0.3
+    }}
+    whileHover={{ x: 5, scale: 1.02 }}
+    whileTap={{ scale: 0.96 }}
+  >
+    <Icon size={18} />
+    {label}
+  </motion.button>
+))}
 
         <div className="sidebar-bottom">
           <div className="profile-mini">
@@ -452,29 +462,99 @@ const [login, setLogin] = useState({
           </div>
         </header>
 
-        <section className="content">
+        <AnimatePresence mode="wait" initial={false}>
+  <motion.section
+    key={view}
+    className="content"
+    initial={{ opacity: 0, y: 20, filter: 'blur(5px)' }}
+    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+    exit={{ opacity: 0, y: -12, filter: 'blur(3px)' }}
+    transition={{ duration: 0.4, ease: 'easeInOut' }}
+  >
 
           <div className="page-head">
-            <div>
-              <div className="eyebrow">LIVE MANAGEMENT VIEW</div>
-              <h1>{title}</h1>
-              <p>
-                Coordinate tasks, trips, team ownership and operational risks.
-              </p>
-            </div>
+  <div>
+    <div className="eyebrow">LIVE MANAGEMENT VIEW</div>
+    <h1>{title}</h1>
+    <p>
+      Coordinate tasks, trips, team ownership and operational risks.
+    </p>
+  </div>
 
-            {view === 'tasks' ? (
-              <button className="btn primary" onClick={() => taskModal()}>
-                <Plus size={17} />
-                New task
-              </button>
-            ) : view === 'trips' ? (
-              <button className="btn primary" onClick={() => tripModal()}>
-                <Plus size={17} />
-                New trip
-              </button>
-            ) : null}
-          </div>
+  {view === 'tasks' ? (
+    <button className="btn primary" onClick={() => taskModal()}>
+      <Plus size={17} />
+      New task
+    </button>
+  ) : view === 'trips' ? (
+    <button className="btn primary" onClick={() => tripModal()}>
+      <Plus size={17} />
+      New trip
+    </button>
+  ) : null}
+</div>
+          {/* PREMIUM PHOTOGRAPHIC HERO */}
+          {view === 'dashboard' && (
+            <section className="visual-hero">
+              <div className="hero-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1683558350965-5b60a98e4943?auto=format&fit=crop&w=1800&q=85"
+                  alt="Airplane flying above clouds"
+                />
+
+                <div className="hero-overlay">
+                  <span className="hero-tag">
+                    GLOBAL OPERATIONS CENTRE
+                  </span>
+
+                  <h2>
+                    Every journey.<br />
+                    One command centre.
+                  </h2>
+
+                  <p>
+                    Manage travel, people and operations across the globe.
+                  </p>
+
+                  <button
+                    className="hero-action"
+                    onClick={() => setView('trips')}
+                  >
+                    Explore trips <ArrowUpRight size={16} />
+                  </button>
+                </div>
+
+                <div className="hero-status">
+                  <span className="hero-status-dot"></span>
+                  Operations workspace
+                </div>
+              </div>
+
+              <div className="destination-photos">
+                <div className="destination-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1701421016474-09b19faa9f77?auto=format&fit=crop&w=900&q=85"
+                    alt="Luxury destination"
+                  />
+                  <div className="destination-overlay">
+                    <span>DESTINATION INSPIRATION</span>
+                    <b>Luxury stays</b>
+                  </div>
+                </div>
+
+                <div className="destination-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1683558350965-5b60a98e4943?auto=format&fit=crop&w=900&q=85"
+                    alt="Global air travel"
+                  />
+                  <div className="destination-overlay">
+                    <span>TRAVEL EXPERIENCE</span>
+                    <b>Global journeys</b>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
 
           {error && (
             <div className="error banner">
@@ -499,8 +579,15 @@ const [login, setLogin] = useState({
                   ['URGENT OPEN TASKS', dashboard?.urgentOpenTasks ?? 0, 'Needs attention', AlertTriangle],
                   ['COMPLETED TASKS', dashboard?.completedTasks ?? 0, 'Marked complete', CheckCircle2],
                   ['TRIPS IN PROGRESS', dashboard?.tripsInProgress ?? 0, 'Currently active', Plane]
-                ].map(([label, num, note, Icon]) => (
-                  <div className="metric-card" key={label}>
+                ].map(([label, num, note, Icon], index) => (
+  <motion.div
+    className="metric-card"
+    key={label}
+    initial={{ opacity: 0, y: 25 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.4, delay: index * 0.1 }}
+    whileHover={{ y: -5 }}
+  >
                     <div className="metric-top">
                       <span>{label}</span>
                       <Icon size={17} />
@@ -508,78 +595,142 @@ const [login, setLogin] = useState({
 
                     <strong>{num}</strong>
                     <small>{note}</small>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 
-              <div className="dashboard-grid">
+             
+<div className="dashboard-grid">
 
-                <section className="panel">
-                  <div className="panel-title">
-                    <h2>Tasks by status</h2>
+  {/* TASK STATUS PANEL */}
+  <motion.section
+    className="panel premium-status-panel"
+    initial={{ opacity: 0, y: 25 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5 }}
+  >
+    <div className="panel-title">
+      <div>
+        <span className="panel-eyebrow">WORKLOAD OVERVIEW</span>
+        <h2>Tasks by status</h2>
+      </div>
 
-                    <button
-                      className="text-btn"
-                      onClick={() => setView('tasks')}
-                    >
-                      View tasks <ArrowUpRight size={14} />
-                    </button>
-                  </div>
+      <button
+        className="text-btn premium-view-btn"
+        onClick={() => setView('tasks')}
+      >
+        View tasks <ArrowUpRight size={15} />
+      </button>
+    </div>
 
-                  {STATUSES.map(s => {
-                    const statusData = dashboard?.tasksByStatus;
-                    let n = Array.isArray(statusData)
-                      ? (statusData.find(item => item.status === s)?.count || 0)
-                      : (statusData?.[s] || 0);
-                    let total = tasks.length;
+    {STATUSES.map((s, index) => {
+      const statusData = dashboard?.tasksByStatus;
 
-                    return (
-                      <div className="bar-row" key={s}>
-                        <span>{s}</span>
+      let n = Array.isArray(statusData)
+        ? (statusData.find(item => item.status === s)?.count || 0)
+        : (statusData?.[s] || 0);
 
-                        <div className="bar-bg">
-                          <div
-                            className="bar-fill"
-                            style={{
-                              width: (total ? n / total * 100 : 0) + '%'
-                            }}
-                          />
-                        </div>
+      let total = tasks.length;
 
-                        <b>{n}</b>
-                      </div>
-                    );
-                  })}
-                </section>
+      const percentage = total
+        ? Math.min(n / total * 100, 100)
+        : 0;
 
-                <section className="panel">
-                  <div className="panel-title">
-                    <h2>Management checks</h2>
-                    <span className="live-dot">LIVE</span>
-                  </div>
+      return (
+        <motion.div
+          className="premium-bar-row"
+          key={s}
+          initial={{ opacity: 0, x: -15 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: index * 0.08, duration: 0.35 }}
+        >
+          <div className="premium-bar-heading">
+            <span>{s}</span>
+            <b>{n}</b>
+          </div>
 
-                  {[
-                    ['Unassigned open tasks', dashboard?.unassignedOpenTasks],
-                    ['Open tasks without due date', dashboard?.openTasksWithoutDueDate],
-                    ['Follow-ups due / overdue', dashboard?.followUpsDue]
-                  ].map(([l, n]) => (
-                    <div className="check-row" key={l}>
-                      <span>{l}</span>
-                      <b>{n ?? 0}</b>
-                    </div>
-                  ))}
+          <div className="premium-bar-bg">
+            <motion.div
+              className="premium-bar-fill"
+              data-status={String(s).toLowerCase().replace(/\s+/g, '-')}
+              initial={{ width: 0 }}
+              animate={{ width: percentage + '%' }}
+              transition={{
+                duration: 1,
+                delay: index * 0.1,
+                ease: 'easeOut'
+              }}
+            />
+          </div>
+        </motion.div>
+      );
+    })}
+  </motion.section>
 
-                  <div className="manager-note">
-                    <b>Daily manager review</b>
-                    <p>
-                      Review urgent and overdue tasks, confirm owners and
-                      deadlines, check supplier follow-ups, workload and
-                      active trip bookings.
-                    </p>
-                  </div>
-                </section>
+  {/* MANAGEMENT CHECKS PANEL */}
+  <motion.section
+    className="panel premium-management-panel"
+    initial={{ opacity: 0, y: 25 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, delay: 0.15 }}
+  >
+    <div className="panel-title">
+      <div>
+        <span className="panel-eyebrow">OPERATIONAL HEALTH</span>
+        <h2>Management checks</h2>
+      </div>
 
-              </div>
+      <span className="premium-live">
+        <span />
+        LIVE
+      </span>
+    </div>
+
+    {[
+      ['Unassigned open tasks', dashboard?.unassignedOpenTasks, 'users'],
+      ['Open tasks without due date', dashboard?.openTasksWithoutDueDate, 'calendar'],
+      ['Follow-ups due / overdue', dashboard?.followUpsDue, 'clock']
+    ].map(([l, n, type], index) => (
+      <motion.div
+        className="premium-check-row"
+        key={l}
+        initial={{ opacity: 0, x: 12 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.2 + index * 0.1 }}
+      >
+        <div className="premium-check-icon">
+          {type === 'users' ? (
+            <Users size={18} />
+          ) : type === 'calendar' ? (
+            <Clock3 size={18} />
+          ) : (
+            <AlertTriangle size={18} />
+          )}
+        </div>
+
+        <span>{l}</span>
+
+        <b>{n ?? 0}</b>
+      </motion.div>
+    ))}
+
+    <div className="premium-manager-note">
+      <div className="premium-note-icon">
+        <CheckCircle2 size={19} />
+      </div>
+
+      <div>
+        <b>Daily manager review</b>
+        <p>
+          Review urgent and overdue tasks, confirm owners and
+          deadlines, check supplier follow-ups, workload and
+          active trip bookings.
+        </p>
+      </div>
+    </div>
+  </motion.section>
+
+</div>
 
               <section className="panel table-panel">
                 <div className="panel-title">
@@ -858,7 +1009,10 @@ const [login, setLogin] = useState({
             </>
           )}
 
-        </section>
+          </motion.section>
+</AnimatePresence>
+
+
 
         <footer>
           Anywhere Global Operations Control Centre
